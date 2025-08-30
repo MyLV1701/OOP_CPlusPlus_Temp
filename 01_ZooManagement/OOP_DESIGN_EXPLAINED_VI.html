@@ -1,0 +1,578 @@
+<!DOCTYPE html><html><head>
+      <title>OOP_DESIGN_EXPLAINED_VI</title>
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      
+      <link rel="stylesheet" href="file:///c:\Users\MyLV1\.vscode\extensions\shd101wyy.markdown-preview-enhanced-0.8.19\crossnote\dependencies\katex\katex.min.css">
+      
+      
+      
+      
+      
+      <style>
+      code[class*=language-],pre[class*=language-]{color:#333;background:0 0;font-family:Consolas,"Liberation Mono",Menlo,Courier,monospace;text-align:left;white-space:pre;word-spacing:normal;word-break:normal;word-wrap:normal;line-height:1.4;-moz-tab-size:8;-o-tab-size:8;tab-size:8;-webkit-hyphens:none;-moz-hyphens:none;-ms-hyphens:none;hyphens:none}pre[class*=language-]{padding:.8em;overflow:auto;border-radius:3px;background:#f5f5f5}:not(pre)>code[class*=language-]{padding:.1em;border-radius:.3em;white-space:normal;background:#f5f5f5}.token.blockquote,.token.comment{color:#969896}.token.cdata{color:#183691}.token.doctype,.token.macro.property,.token.punctuation,.token.variable{color:#333}.token.builtin,.token.important,.token.keyword,.token.operator,.token.rule{color:#a71d5d}.token.attr-value,.token.regex,.token.string,.token.url{color:#183691}.token.atrule,.token.boolean,.token.code,.token.command,.token.constant,.token.entity,.token.number,.token.property,.token.symbol{color:#0086b3}.token.prolog,.token.selector,.token.tag{color:#63a35c}.token.attr-name,.token.class,.token.class-name,.token.function,.token.id,.token.namespace,.token.pseudo-class,.token.pseudo-element,.token.url-reference .token.variable{color:#795da3}.token.entity{cursor:help}.token.title,.token.title .token.punctuation{font-weight:700;color:#1d3e81}.token.list{color:#ed6a43}.token.inserted{background-color:#eaffea;color:#55a532}.token.deleted{background-color:#ffecec;color:#bd2c00}.token.bold{font-weight:700}.token.italic{font-style:italic}.language-json .token.property{color:#183691}.language-markup .token.tag .token.punctuation{color:#333}.language-css .token.function,code.language-css{color:#0086b3}.language-yaml .token.atrule{color:#63a35c}code.language-yaml{color:#183691}.language-ruby .token.function{color:#333}.language-markdown .token.url{color:#795da3}.language-makefile .token.symbol{color:#795da3}.language-makefile .token.variable{color:#183691}.language-makefile .token.builtin{color:#0086b3}.language-bash .token.keyword{color:#0086b3}pre[data-line]{position:relative;padding:1em 0 1em 3em}pre[data-line] .line-highlight-wrapper{position:absolute;top:0;left:0;background-color:transparent;display:block;width:100%}pre[data-line] .line-highlight{position:absolute;left:0;right:0;padding:inherit 0;margin-top:1em;background:hsla(24,20%,50%,.08);background:linear-gradient(to right,hsla(24,20%,50%,.1) 70%,hsla(24,20%,50%,0));pointer-events:none;line-height:inherit;white-space:pre}pre[data-line] .line-highlight:before,pre[data-line] .line-highlight[data-end]:after{content:attr(data-start);position:absolute;top:.4em;left:.6em;min-width:1em;padding:0 .5em;background-color:hsla(24,20%,50%,.4);color:#f4f1ef;font:bold 65%/1.5 sans-serif;text-align:center;vertical-align:.3em;border-radius:999px;text-shadow:none;box-shadow:0 1px #fff}pre[data-line] .line-highlight[data-end]:after{content:attr(data-end);top:auto;bottom:.4em}html body{font-family:'Helvetica Neue',Helvetica,'Segoe UI',Arial,freesans,sans-serif;font-size:16px;line-height:1.6;color:#333;background-color:#fff;overflow:initial;box-sizing:border-box;word-wrap:break-word}html body>:first-child{margin-top:0}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{line-height:1.2;margin-top:1em;margin-bottom:16px;color:#000}html body h1{font-size:2.25em;font-weight:300;padding-bottom:.3em}html body h2{font-size:1.75em;font-weight:400;padding-bottom:.3em}html body h3{font-size:1.5em;font-weight:500}html body h4{font-size:1.25em;font-weight:600}html body h5{font-size:1.1em;font-weight:600}html body h6{font-size:1em;font-weight:600}html body h1,html body h2,html body h3,html body h4,html body h5{font-weight:600}html body h5{font-size:1em}html body h6{color:#5c5c5c}html body strong{color:#000}html body del{color:#5c5c5c}html body a:not([href]){color:inherit;text-decoration:none}html body a{color:#08c;text-decoration:none}html body a:hover{color:#00a3f5;text-decoration:none}html body img{max-width:100%}html body>p{margin-top:0;margin-bottom:16px;word-wrap:break-word}html body>ol,html body>ul{margin-bottom:16px}html body ol,html body ul{padding-left:2em}html body ol.no-list,html body ul.no-list{padding:0;list-style-type:none}html body ol ol,html body ol ul,html body ul ol,html body ul ul{margin-top:0;margin-bottom:0}html body li{margin-bottom:0}html body li.task-list-item{list-style:none}html body li>p{margin-top:0;margin-bottom:0}html body .task-list-item-checkbox{margin:0 .2em .25em -1.8em;vertical-align:middle}html body .task-list-item-checkbox:hover{cursor:pointer}html body blockquote{margin:16px 0;font-size:inherit;padding:0 15px;color:#5c5c5c;background-color:#f0f0f0;border-left:4px solid #d6d6d6}html body blockquote>:first-child{margin-top:0}html body blockquote>:last-child{margin-bottom:0}html body hr{height:4px;margin:32px 0;background-color:#d6d6d6;border:0 none}html body table{margin:10px 0 15px 0;border-collapse:collapse;border-spacing:0;display:block;width:100%;overflow:auto;word-break:normal;word-break:keep-all}html body table th{font-weight:700;color:#000}html body table td,html body table th{border:1px solid #d6d6d6;padding:6px 13px}html body dl{padding:0}html body dl dt{padding:0;margin-top:16px;font-size:1em;font-style:italic;font-weight:700}html body dl dd{padding:0 16px;margin-bottom:16px}html body code{font-family:Menlo,Monaco,Consolas,'Courier New',monospace;font-size:.85em;color:#000;background-color:#f0f0f0;border-radius:3px;padding:.2em 0}html body code::after,html body code::before{letter-spacing:-.2em;content:'\00a0'}html body pre>code{padding:0;margin:0;word-break:normal;white-space:pre;background:0 0;border:0}html body .highlight{margin-bottom:16px}html body .highlight pre,html body pre{padding:1em;overflow:auto;line-height:1.45;border:#d6d6d6;border-radius:3px}html body .highlight pre{margin-bottom:0;word-break:normal}html body pre code,html body pre tt{display:inline;max-width:initial;padding:0;margin:0;overflow:initial;line-height:inherit;word-wrap:normal;background-color:transparent;border:0}html body pre code:after,html body pre code:before,html body pre tt:after,html body pre tt:before{content:normal}html body blockquote,html body dl,html body ol,html body p,html body pre,html body ul{margin-top:0;margin-bottom:16px}html body kbd{color:#000;border:1px solid #d6d6d6;border-bottom:2px solid #c7c7c7;padding:2px 4px;background-color:#f0f0f0;border-radius:3px}@media print{html body{background-color:#fff}html body h1,html body h2,html body h3,html body h4,html body h5,html body h6{color:#000;page-break-after:avoid}html body blockquote{color:#5c5c5c}html body pre{page-break-inside:avoid}html body table{display:table}html body img{display:block;max-width:100%;max-height:100%}html body code,html body pre{word-wrap:break-word;white-space:pre}}.markdown-preview{width:100%;height:100%;box-sizing:border-box}.markdown-preview ul{list-style:disc}.markdown-preview ul ul{list-style:circle}.markdown-preview ul ul ul{list-style:square}.markdown-preview ol{list-style:decimal}.markdown-preview ol ol,.markdown-preview ul ol{list-style-type:lower-roman}.markdown-preview ol ol ol,.markdown-preview ol ul ol,.markdown-preview ul ol ol,.markdown-preview ul ul ol{list-style-type:lower-alpha}.markdown-preview .newpage,.markdown-preview .pagebreak{page-break-before:always}.markdown-preview pre.line-numbers{position:relative;padding-left:3.8em;counter-reset:linenumber}.markdown-preview pre.line-numbers>code{position:relative}.markdown-preview pre.line-numbers .line-numbers-rows{position:absolute;pointer-events:none;top:1em;font-size:100%;left:0;width:3em;letter-spacing:-1px;border-right:1px solid #999;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none}.markdown-preview pre.line-numbers .line-numbers-rows>span{pointer-events:none;display:block;counter-increment:linenumber}.markdown-preview pre.line-numbers .line-numbers-rows>span:before{content:counter(linenumber);color:#999;display:block;padding-right:.8em;text-align:right}.markdown-preview .mathjax-exps .MathJax_Display{text-align:center!important}.markdown-preview:not([data-for=preview]) .code-chunk .code-chunk-btn-group{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .status{display:none}.markdown-preview:not([data-for=preview]) .code-chunk .output-div{margin-bottom:16px}.markdown-preview .md-toc{padding:0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link div,.markdown-preview .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}.markdown-preview .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}.scrollbar-style::-webkit-scrollbar{width:8px}.scrollbar-style::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}.scrollbar-style::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode]){position:relative;width:100%;height:100%;top:0;left:0;margin:0;padding:0;overflow:auto}html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{position:relative;top:0;min-height:100vh}@media screen and (min-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em calc(50% - 457px + 2em)}}@media screen and (max-width:914px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode]) .markdown-preview{font-size:14px!important;padding:1em}}@media print{html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{display:none}}html body[for=html-export]:not([data-presentation-mode]) #sidebar-toc-btn{position:fixed;bottom:8px;left:8px;font-size:28px;cursor:pointer;color:inherit;z-index:99;width:32px;text-align:center;opacity:.4}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] #sidebar-toc-btn{opacity:1}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc{position:fixed;top:0;left:0;width:300px;height:100%;padding:32px 0 48px 0;font-size:14px;box-shadow:0 0 4px rgba(150,150,150,.33);box-sizing:border-box;overflow:auto;background-color:inherit}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar{width:8px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-track{border-radius:10px;background-color:transparent}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc::-webkit-scrollbar-thumb{border-radius:5px;background-color:rgba(150,150,150,.66);border:4px solid rgba(150,150,150,.66);background-clip:content-box}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc a{text-decoration:none}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc{padding:0 16px}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link{display:inline;padding:.25rem 0}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link div,html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper .md-toc-link p{display:inline}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .md-sidebar-toc .md-toc .md-toc-link-wrapper.highlighted .md-toc-link{font-weight:800}html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{left:300px;width:calc(100% - 300px);padding:2em calc(50% - 457px - 300px / 2);margin:0;box-sizing:border-box}@media screen and (max-width:1274px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{padding:2em}}@media screen and (max-width:450px){html body[for=html-export]:not([data-presentation-mode])[html-show-sidebar-toc] .markdown-preview{width:100%}}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .markdown-preview{left:50%;transform:translateX(-50%)}html body[for=html-export]:not([data-presentation-mode]):not([html-show-sidebar-toc]) .md-sidebar-toc{display:none}
+/* Please visit the URL below for more information: */
+/*   https://shd101wyy.github.io/markdown-preview-enhanced/#/customize-css */
+
+      </style>
+      <!-- The content below will be included at the end of the <head> element. --><script type="text/javascript">
+  document.addEventListener("DOMContentLoaded", function () {
+    // your code here
+  });
+</script></head><body for="html-export">
+    
+    
+      <div class="crossnote markdown-preview  ">
+      
+<h1 id="giải-thích-thiết-kế-oop---hệ-thống-quản-lý-sở-thú">Giải Thích Thiết Kế OOP - Hệ Thống Quản Lý Sở Thú </h1>
+<p>Tài liệu này giải thích các khái niệm Lập trình Hướng Đối tượng (OOP) được sử dụng trong Hệ thống Quản lý Sở thú, được thiết kế đặc biệt cho người mới bắt đầu hiểu 4 trụ cột cơ bản của OOP.</p>
+<h2 id="️-thiết-kế-hệ-thống-cấp-cao">🏗️ Thiết Kế Hệ Thống Cấp Cao </h2>
+<h3 id="tổng-quan-phân-cấp-lớp">Tổng Quan Phân Cấp Lớp </h3>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>                    Animal (Lớp Cơ Sở)
+                        ⬆️
+                     [Trừu Tượng]
+                        |
+        ┌───────────────┼───────────────┐───────────────┐
+        |               |               |               |
+      Dog             Cat             Lion            Bird
+   [Cụ Thể]        [Cụ Thể]        [Cụ Thể]       [Cụ Thể]
+</code></pre><h3 id="sơ-đồ-lớp-chi-tiết">Sơ Đồ Lớp Chi Tiết </h3>
+<h4 id="-animal-lớp-cơ-sở-trừu-tượng">📋 Animal (Lớp Cơ Sở Trừu Tượng) </h4>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>┌─────────────────────────────────────────┐
+│                Animal                   │
+├─────────────────────────────────────────┤
+│ # name: string                          │
+│ # age: int                              │
+│ # type: string                          │
+│ # species: string                       │
+├─────────────────────────────────────────┤
+│ + Animal(name, age, type, species)      │
+│ + virtual ~Animal()                     │
+│ + getName(): string                     │
+│ + getAge(): int                         │
+│ + getType(): string                     │
+│ + getSpecies(): string                  │
+│ + setName(string): void                 │
+│ + setAge(int): void                     │
+│ + virtual makeSound(): void = 0         │ ← Hàm Ảo Thuần Túy
+│ + virtual displayInfo(): void           │
+│ + virtual getFileString(): string       │
+└─────────────────────────────────────────┘
+</code></pre><h4 id="-lớp-dog-kế-thừa-từ-animal">🐕 Lớp Dog (Kế Thừa từ Animal) </h4>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>┌─────────────────────────────────────────┐
+│                  Dog                    │
+├─────────────────────────────────────────┤
+│ - breed: string                         │
+├─────────────────────────────────────────┤
+│ + Dog(name, age, breed)                 │
+│ + makeSound(): void override            │ ← Triển khai hàm ảo thuần túy
+│ + displayInfo(): void override          │
+│ + getFileString(): string override      │
+│ + getBreed(): string                    │
+│ + setBreed(string): void                │
+└─────────────────────────────────────────┘
+                     ▲ Kế Thừa
+                     │
+┌─────────────────────────────────────────┐
+│                Animal                   │
+└─────────────────────────────────────────┘
+</code></pre><h4 id="-lớp-cat-kế-thừa-từ-animal">🐱 Lớp Cat (Kế Thừa từ Animal) </h4>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>┌─────────────────────────────────────────┐
+│                  Cat                    │
+├─────────────────────────────────────────┤
+│ - isIndoor: bool                        │
+├─────────────────────────────────────────┤
+│ + Cat(name, age, isIndoor)              │
+│ + makeSound(): void override            │
+│ + displayInfo(): void override          │
+│ + getFileString(): string override      │
+│ + getIsIndoor(): bool                   │
+│ + setIsIndoor(bool): void               │
+└─────────────────────────────────────────┘
+</code></pre><h4 id="-lớp-lion-kế-thừa-từ-animal">🦁 Lớp Lion (Kế Thừa từ Animal) </h4>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>┌─────────────────────────────────────────┐
+│                  Lion                   │
+├─────────────────────────────────────────┤
+│ - isMale: bool                          │
+├─────────────────────────────────────────┤
+│ + Lion(name, age, isMale)               │
+│ + makeSound(): void override            │
+│ + displayInfo(): void override          │
+│ + getFileString(): string override      │
+│ + getIsMale(): bool                     │
+│ + setIsMale(bool): void                 │
+└─────────────────────────────────────────┘
+</code></pre><h4 id="-lớp-bird-kế-thừa-từ-animal">🐦 Lớp Bird (Kế Thừa từ Animal) </h4>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>┌─────────────────────────────────────────┐
+│                  Bird                   │
+├─────────────────────────────────────────┤
+│ - canFly: bool                          │
+│ - wingspan: double                      │
+├─────────────────────────────────────────┤
+│ + Bird(name, age, species, canFly, span)│
+│ + makeSound(): void override            │
+│ + displayInfo(): void override          │
+│ + getFileString(): string override      │
+│ + getCanFly(): bool                     │
+│ + getWingspan(): double                 │
+│ + setCanFly(bool): void                 │
+│ + setWingspan(double): void             │
+└─────────────────────────────────────────┘
+</code></pre><h4 id="️-lớp-quản-lý-zoo">🏛️ Lớp Quản Lý Zoo </h4>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>┌─────────────────────────────────────────┐
+│                  Zoo                    │
+├─────────────────────────────────────────┤
+│ - animals: vector&lt;unique_ptr&lt;Animal&gt;&gt;   │ ← Container chứa con trỏ Animal
+├─────────────────────────────────────────┤
+│ + Zoo()                                 │
+│ + ~Zoo()                                │
+│ + addAnimal(unique_ptr&lt;Animal&gt;): void   │
+│ + removeAnimal(string): void            │
+│ + displayAllAnimals(): void             │
+│ + displayAnimalSounds(): void           │
+│ + searchByName(string): vector&lt;Animal*&gt; │
+│ + searchByType(string): vector&lt;Animal*&gt; │
+│ + searchBySpecies(string): vector&lt;Animal*&gt;│
+│ + sortByName(): void                    │
+│ + sortByAge(): void                     │
+│ + sortByType(): void                    │
+│ + saveToFile(string): void              │
+│ + loadFromFile(string): void            │
+│ + getAnimalCount(): size_t              │
+│ + isEmpty(): bool                       │
+└─────────────────────────────────────────┘
+</code></pre><h3 id="sơ-đồ-kiến-trúc-hệ-thống">Sơ Đồ Kiến Trúc Hệ Thống </h3>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
+│   main.cpp      │───→│      Zoo        │───→│     Animal      │
+│ (Giao Diện UI)  │    │   (Quản Lý)     │    │  (Lớp Cơ Sở)   │
+└─────────────────┘    └─────────────────┘    └─────────────────┘
+                                                        ▲
+                                                        │ Kế Thừa
+                                          ┌─────────────┼─────────────┐
+                                          │             │             │
+                                    ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐
+                                    │   Dog    │ │   Cat    │ │   Lion   │ │   Bird   │
+                                    │(Cụ Thể)  │ │(Cụ Thể)  │ │(Cụ Thể)  │ │(Cụ Thể)  │
+                                    └──────────┘ └──────────┘ └──────────┘ └──────────┘
+</code></pre><h3 id="sơ-đồ-luồng-dữ-liệu">Sơ Đồ Luồng Dữ Liệu </h3>
+<pre data-role="codeBlock" data-info="" class="language-text"><code>Đầu Vào Người Dùng
+    ↓
+┌─────────────┐
+│ main.cpp    │ ← Giao Diện Menu
+│(Tầng UI)    │
+└─────────────┘
+    ↓
+┌─────────────┐
+│ Lớp Zoo     │ ← Tầng Logic Nghiệp Vụ
+│(Quản Lý)    │   • Thêm/Xóa Động Vật
+└─────────────┘   • Tìm Kiếm &amp; Sắp Xếp
+    ↓               • Nhập/Xuất File
+┌─────────────┐
+│Các Lớp Animal│ ← Tầng Dữ Liệu
+│(Dog,Cat,v.v)│   • Lưu Trữ Dữ Liệu Động Vật
+└─────────────┘   • Triển Khai Hành Vi
+    ↓
+┌─────────────┐
+│ Hệ Thống File│ ← Tầng Lưu Trữ
+│(file .csv)  │   • Lưu/Đọc Dữ Liệu
+└─────────────┘
+</code></pre><hr>
+<h2 id="1--kế-thừa-inheritance---quan-hệ-is-a">1. 🧬 <strong>KẾ THỪA (INHERITANCE)</strong> - Quan Hệ "IS-A" </h2>
+<p><strong>Định nghĩa:</strong> Cơ chế mà một lớp mới (lớp dẫn xuất/con) kế thừa các thuộc tính và phương thức từ một lớp có sẵn (lớp cơ sở/cha).</p>
+<h3 id="vị-trí-trong-code-của-chúng-ta">Vị trí trong code của chúng ta: </h3>
+<p><strong>Lớp Cơ Sở (<code>include/Animal.h</code>):</strong></p>
+<pre data-role="codeBlock" data-info="cpp" class="language-cpp cpp"><code><span class="token keyword keyword-class">class</span> <span class="token class-name">Animal</span> <span class="token punctuation">{</span>
+<span class="token keyword keyword-protected">protected</span><span class="token operator">:</span>                          <span class="token comment">// ← Có thể truy cập từ lớp dẫn xuất</span>
+    std<span class="token double-colon punctuation">::</span>string name<span class="token punctuation">;</span>
+    <span class="token keyword keyword-int">int</span> age<span class="token punctuation">;</span>
+    std<span class="token double-colon punctuation">::</span>string type<span class="token punctuation">;</span>
+    std<span class="token double-colon punctuation">::</span>string species<span class="token punctuation">;</span>
+
+<span class="token keyword keyword-public">public</span><span class="token operator">:</span>
+    <span class="token function">Animal</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> std<span class="token double-colon punctuation">::</span>string<span class="token operator">&amp;</span> name<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> age<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> std<span class="token double-colon punctuation">::</span>string<span class="token operator">&amp;</span> type<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> std<span class="token double-colon punctuation">::</span>string<span class="token operator">&amp;</span> species<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-virtual">virtual</span> <span class="token operator">~</span><span class="token function">Animal</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token keyword keyword-default">default</span><span class="token punctuation">;</span>    <span class="token comment">// ← Destructor ảo để cleanup đúng cách</span>
+    
+    <span class="token comment">// Hàm ảo có thể được override bởi lớp dẫn xuất</span>
+    <span class="token keyword keyword-virtual">virtual</span> <span class="token keyword keyword-void">void</span> <span class="token function">makeSound</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span> <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>     <span class="token comment">// ← Ảo thuần túy (bắt buộc triển khai)</span>
+    <span class="token keyword keyword-virtual">virtual</span> <span class="token keyword keyword-void">void</span> <span class="token function">displayInfo</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span><span class="token punctuation">;</span>       <span class="token comment">// ← Có thể override</span>
+    <span class="token keyword keyword-virtual">virtual</span> std<span class="token double-colon punctuation">::</span>string <span class="token function">getFileString</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span><span class="token punctuation">;</span>
+    
+    <span class="token comment">// Getters và setters</span>
+    std<span class="token double-colon punctuation">::</span>string <span class="token function">getName</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span> <span class="token punctuation">{</span> <span class="token keyword keyword-return">return</span> name<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token keyword keyword-int">int</span> <span class="token function">getAge</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span> <span class="token punctuation">{</span> <span class="token keyword keyword-return">return</span> age<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+    <span class="token comment">// ... các phương thức khác</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p><strong>Ví dụ Lớp Dẫn Xuất (<code>include/Dog.h</code>):</strong></p>
+<pre data-role="codeBlock" data-info="cpp" class="language-cpp cpp"><code><span class="token keyword keyword-class">class</span> <span class="token class-name">Dog</span> <span class="token operator">:</span> <span class="token base-clause"><span class="token keyword keyword-public">public</span> <span class="token class-name">Animal</span></span> <span class="token punctuation">{</span>         <span class="token comment">// ← KẾ THỪA: Dog kế thừa từ Animal</span>
+<span class="token keyword keyword-private">private</span><span class="token operator">:</span>
+    std<span class="token double-colon punctuation">::</span>string breed<span class="token punctuation">;</span>              <span class="token comment">// ← Thuộc tính riêng của Dog</span>
+
+<span class="token keyword keyword-public">public</span><span class="token operator">:</span>
+    <span class="token comment">// Constructor gọi constructor cha</span>
+    <span class="token function">Dog</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> std<span class="token double-colon punctuation">::</span>string<span class="token operator">&amp;</span> name<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> age<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> std<span class="token double-colon punctuation">::</span>string<span class="token operator">&amp;</span> breed<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    
+    <span class="token comment">// Override các hàm ảo</span>
+    <span class="token keyword keyword-void">void</span> <span class="token function">makeSound</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-override">override</span><span class="token punctuation">;</span>        <span class="token comment">// ← Override hàm ảo thuần túy</span>
+    <span class="token keyword keyword-void">void</span> <span class="token function">displayInfo</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-override">override</span><span class="token punctuation">;</span>     <span class="token comment">// ← Override hàm ảo</span>
+    std<span class="token double-colon punctuation">::</span>string <span class="token function">getFileString</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span> <span class="token keyword keyword-override">override</span><span class="token punctuation">;</span>
+    
+    <span class="token comment">// Phương thức riêng của Dog</span>
+    std<span class="token double-colon punctuation">::</span>string <span class="token function">getBreed</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span> <span class="token punctuation">{</span> <span class="token keyword keyword-return">return</span> breed<span class="token punctuation">;</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p><strong>Những gì Dog kế thừa từ Animal:</strong></p>
+<ul>
+<li>✅ Tất cả thành viên <code>protected</code> và <code>public</code>: <code>name</code>, <code>age</code>, <code>type</code>, <code>species</code></li>
+<li>✅ Tất cả phương thức public: <code>getName()</code>, <code>getAge()</code>, <code>setName()</code>, v.v.</li>
+<li>✅ Mẫu constructor (phải gọi constructor cha)</li>
+</ul>
+<hr>
+<h2 id="2--đa-hình-polymorphism---nhiều-hình-thái">2. 🎭 <strong>ĐA HÌNH (POLYMORPHISM)</strong> - "Nhiều Hình Thái" </h2>
+<p><strong>Định nghĩa:</strong> Khả năng của các đối tượng từ các lớp khác nhau được xử lý như các đối tượng của lớp cơ sở chung, trong khi mỗi đối tượng vẫn duy trì hành vi cụ thể riêng của mình.</p>
+<h3 id="vị-trí-trong-code-của-chúng-ta-1">Vị trí trong code của chúng ta: </h3>
+<p><strong>1. Hàm Ảo (<code>src/Dog.cpp</code>, <code>src/Cat.cpp</code>, v.v.):</strong></p>
+<pre data-role="codeBlock" data-info="cpp" class="language-cpp cpp"><code><span class="token comment">// Mỗi động vật phát ra âm thanh khác nhau - cùng tên hàm, hành vi khác nhau</span>
+<span class="token keyword keyword-void">void</span> <span class="token class-name">Dog</span><span class="token double-colon punctuation">::</span><span class="token function">makeSound</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span> <span class="token punctuation">{</span>
+    std<span class="token double-colon punctuation">::</span>cout <span class="token operator">&lt;&lt;</span> name <span class="token operator">&lt;&lt;</span> <span class="token string">" says: Woof! Woof!"</span> <span class="token operator">&lt;&lt;</span> std<span class="token double-colon punctuation">::</span>endl<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-void">void</span> <span class="token class-name">Cat</span><span class="token double-colon punctuation">::</span><span class="token function">makeSound</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span> <span class="token punctuation">{</span>
+    std<span class="token double-colon punctuation">::</span>cout <span class="token operator">&lt;&lt;</span> name <span class="token operator">&lt;&lt;</span> <span class="token string">" says: Meow! Meow!"</span> <span class="token operator">&lt;&lt;</span> std<span class="token double-colon punctuation">::</span>endl<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword keyword-void">void</span> <span class="token class-name">Lion</span><span class="token double-colon punctuation">::</span><span class="token function">makeSound</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span> <span class="token punctuation">{</span>
+    std<span class="token double-colon punctuation">::</span>cout <span class="token operator">&lt;&lt;</span> name <span class="token operator">&lt;&lt;</span> <span class="token string">" says: ROAR! ROAR!"</span> <span class="token operator">&lt;&lt;</span> std<span class="token double-colon punctuation">::</span>endl<span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><p><strong>2. Đa Hình Runtime trong Lớp Zoo (<code>src/Zoo.cpp</code>):</strong></p>
+<pre data-role="codeBlock" data-info="cpp" class="language-cpp cpp"><code><span class="token keyword keyword-void">void</span> <span class="token class-name">Zoo</span><span class="token double-colon punctuation">::</span><span class="token function">displayAnimalSounds</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-for">for</span> <span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> <span class="token keyword keyword-auto">auto</span><span class="token operator">&amp;</span> animal <span class="token operator">:</span> animals<span class="token punctuation">)</span> <span class="token punctuation">{</span>        <span class="token comment">// ← animal là con trỏ Animal*</span>
+        animal<span class="token operator">-&gt;</span><span class="token function">makeSound</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                    <span class="token comment">// ← Gọi đúng phương thức lớp dẫn xuất</span>
+    <span class="token punctuation">}</span>                                           <span class="token comment">//   (Dog::makeSound, Cat::makeSound, v.v.)</span>
+<span class="token punctuation">}</span>
+</code></pre><p><strong>Cách hoạt động:</strong></p>
+<pre data-role="codeBlock" data-info="cpp" class="language-cpp cpp"><code>std<span class="token double-colon punctuation">::</span>vector<span class="token operator">&lt;</span>std<span class="token double-colon punctuation">::</span>unique_ptr<span class="token operator">&lt;</span>Animal<span class="token operator">&gt;&gt;</span> animals<span class="token punctuation">;</span>   <span class="token comment">// ← Container chứa con trỏ Animal</span>
+
+<span class="token comment">// Tại runtime:</span>
+animals<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">=</span> đối tượng Dog     → gọi <span class="token class-name">Dog</span><span class="token double-colon punctuation">::</span><span class="token function">makeSound</span><span class="token punctuation">(</span><span class="token punctuation">)</span>      → <span class="token string">"Woof! Woof!"</span>
+animals<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> đối tượng Cat     → gọi <span class="token class-name">Cat</span><span class="token double-colon punctuation">::</span><span class="token function">makeSound</span><span class="token punctuation">(</span><span class="token punctuation">)</span>      → <span class="token string">"Meow! Meow!"</span>  
+animals<span class="token punctuation">[</span><span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> đối tượng Lion    → gọi <span class="token class-name">Lion</span><span class="token double-colon punctuation">::</span><span class="token function">makeSound</span><span class="token punctuation">(</span><span class="token punctuation">)</span>     → <span class="token string">"ROAR! ROAR!"</span>
+</code></pre><hr>
+<h2 id="3--đóng-gói-encapsulation---ẩn-dữ-liệu">3. 📦 <strong>ĐÓNG GÓI (ENCAPSULATION)</strong> - "Ẩn Dữ Liệu" </h2>
+<p><strong>Định nghĩa:</strong> Gom dữ liệu và phương thức lại với nhau trong một lớp và kiểm soát quyền truy cập đến chúng bằng cách sử dụng các từ khóa truy cập.</p>
+<h3 id="vị-trí-trong-code-của-chúng-ta-2">Vị trí trong code của chúng ta: </h3>
+<p><strong>Ví dụ Kiểm Soát Truy Cập (<code>include/Dog.h</code>):</strong></p>
+<pre data-role="codeBlock" data-info="cpp" class="language-cpp cpp"><code><span class="token keyword keyword-class">class</span> <span class="token class-name">Dog</span> <span class="token operator">:</span> <span class="token base-clause"><span class="token keyword keyword-public">public</span> <span class="token class-name">Animal</span></span> <span class="token punctuation">{</span>
+<span class="token keyword keyword-private">private</span><span class="token operator">:</span>                           <span class="token comment">// ← ĐÓNG GÓI: Ẩn khỏi thế giới bên ngoài</span>
+    std<span class="token double-colon punctuation">::</span>string breed<span class="token punctuation">;</span>             <span class="token comment">//   Chỉ lớp Dog mới có thể truy cập trực tiếp</span>
+
+<span class="token keyword keyword-public">public</span><span class="token operator">:</span>                            <span class="token comment">// ← Giao diện công khai để truy cập có kiểm soát</span>
+    <span class="token function">Dog</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> std<span class="token double-colon punctuation">::</span>string<span class="token operator">&amp;</span> name<span class="token punctuation">,</span> <span class="token keyword keyword-int">int</span> age<span class="token punctuation">,</span> <span class="token keyword keyword-const">const</span> std<span class="token double-colon punctuation">::</span>string<span class="token operator">&amp;</span> breed<span class="token punctuation">)</span><span class="token punctuation">;</span>
+    
+    <span class="token comment">// Truy cập có kiểm soát thông qua phương thức</span>
+    std<span class="token double-colon punctuation">::</span>string <span class="token function">getBreed</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span> <span class="token punctuation">{</span> <span class="token keyword keyword-return">return</span> breed<span class="token punctuation">;</span> <span class="token punctuation">}</span>           <span class="token comment">// ← Getter (chỉ đọc)</span>
+    <span class="token keyword keyword-void">void</span> <span class="token function">setBreed</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> std<span class="token double-colon punctuation">::</span>string<span class="token operator">&amp;</span> newBreed<span class="token punctuation">)</span> <span class="token punctuation">{</span> breed <span class="token operator">=</span> newBreed<span class="token punctuation">;</span> <span class="token punctuation">}</span>  <span class="token comment">// ← Setter (ghi có kiểm soát)</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p><strong>Lợi ích được thể hiện trong code:</strong></p>
+<pre data-role="codeBlock" data-info="cpp" class="language-cpp cpp"><code><span class="token comment">// ❌ KHÔNG THỂ làm như thế này (breed là private):</span>
+Dog <span class="token function">myDog</span><span class="token punctuation">(</span><span class="token string">"Buddy"</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token string">"Golden Retriever"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// myDog.breed = "Poodle";  // ← Lỗi biên dịch!</span>
+
+<span class="token comment">// ✅ CÓ THỂ làm như thế này (sử dụng giao diện công khai):</span>
+myDog<span class="token punctuation">.</span><span class="token function">setBreed</span><span class="token punctuation">(</span><span class="token string">"Poodle"</span><span class="token punctuation">)</span><span class="token punctuation">;</span>           <span class="token comment">// ← Truy cập có kiểm soát</span>
+std<span class="token double-colon punctuation">::</span>string dogBreed <span class="token operator">=</span> myDog<span class="token punctuation">.</span><span class="token function">getBreed</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>  <span class="token comment">// ← Truy cập đọc an toàn</span>
+</code></pre><p><strong>Mức Độ Bảo Vệ Dữ Liệu trong phân cấp Animal:</strong></p>
+<ul>
+<li><code>private</code>: Chỉ cùng lớp mới truy cập được (ví dụ: <code>Dog::breed</code>)</li>
+<li><code>protected</code>: Lớp và các lớp dẫn xuất của nó có thể truy cập (ví dụ: <code>Animal::name</code>)</li>
+<li><code>public</code>: Ai cũng có thể truy cập (ví dụ: các phương thức <code>getName()</code>)</li>
+</ul>
+<hr>
+<h2 id="4--trừu-tượng-hoá-abstraction---ẩn-độ-phức-tạp">4. 🎨 <strong>TRỪU TƯỢNG HOÁ (ABSTRACTION)</strong> - "Ẩn Độ Phức Tạp" </h2>
+<p><strong>Định nghĩa:</strong> Ẩn các chi tiết triển khai phức tạp trong khi chỉ hiển thị các tính năng thiết yếu cho người dùng.</p>
+<h3 id="vị-trí-trong-code-của-chúng-ta-3">Vị trí trong code của chúng ta: </h3>
+<p><strong>1. Lớp Cơ Sở Trừu Tượng (<code>include/Animal.h</code>):</strong></p>
+<pre data-role="codeBlock" data-info="cpp" class="language-cpp cpp"><code><span class="token keyword keyword-class">class</span> <span class="token class-name">Animal</span> <span class="token punctuation">{</span>
+<span class="token keyword keyword-public">public</span><span class="token operator">:</span>
+    <span class="token comment">// Hàm ảo thuần túy = phương thức trừu tượng</span>
+    <span class="token keyword keyword-virtual">virtual</span> <span class="token keyword keyword-void">void</span> <span class="token function">makeSound</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span> <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">;</span>     <span class="token comment">// ← TRỪU TƯỢNG: Không có triển khai</span>
+                                           <span class="token comment">//   Ép buộc lớp dẫn xuất phải triển khai</span>
+    
+    <span class="token comment">// Hàm ảo thông thường có triển khai mặc định</span>
+    <span class="token keyword keyword-virtual">virtual</span> <span class="token keyword keyword-void">void</span> <span class="token function">displayInfo</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span><span class="token punctuation">;</span>       <span class="token comment">// ← Có thể override nhưng không bắt buộc</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p><strong>2. Trừu Tượng Giao Diện (<code>include/Zoo.h</code>):</strong></p>
+<pre data-role="codeBlock" data-info="cpp" class="language-cpp cpp"><code><span class="token keyword keyword-class">class</span> <span class="token class-name">Zoo</span> <span class="token punctuation">{</span>
+<span class="token keyword keyword-private">private</span><span class="token operator">:</span>
+    std<span class="token double-colon punctuation">::</span>vector<span class="token operator">&lt;</span>std<span class="token double-colon punctuation">::</span>unique_ptr<span class="token operator">&lt;</span>Animal<span class="token operator">&gt;&gt;</span> animals<span class="token punctuation">;</span>  <span class="token comment">// ← Cấu trúc dữ liệu phức tạp được ẩn</span>
+
+<span class="token keyword keyword-public">public</span><span class="token operator">:</span>
+    <span class="token comment">// Giao diện đơn giản ẩn các thao tác phức tạp</span>
+    <span class="token keyword keyword-void">void</span> <span class="token function">addAnimal</span><span class="token punctuation">(</span>std<span class="token double-colon punctuation">::</span>unique_ptr<span class="token operator">&lt;</span>Animal<span class="token operator">&gt;</span> animal<span class="token punctuation">)</span><span class="token punctuation">;</span>     <span class="token comment">// ← Tên phương thức đơn giản</span>
+    <span class="token keyword keyword-void">void</span> <span class="token function">displayAllAnimals</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span><span class="token punctuation">;</span>                     <span class="token comment">//   ẩn việc lặp phức tạp</span>
+    std<span class="token double-colon punctuation">::</span>vector<span class="token operator">&lt;</span>Animal<span class="token operator">*</span><span class="token operator">&gt;</span> <span class="token function">searchByName</span><span class="token punctuation">(</span><span class="token keyword keyword-const">const</span> std<span class="token double-colon punctuation">::</span>string<span class="token operator">&amp;</span> name<span class="token punctuation">)</span> <span class="token keyword keyword-const">const</span><span class="token punctuation">;</span>  <span class="token comment">// ← Tìm kiếm phức tạp</span>
+    <span class="token keyword keyword-void">void</span> <span class="token function">sortByName</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>                                  <span class="token comment">//   thuật toán được ẩn</span>
+<span class="token punctuation">}</span><span class="token punctuation">;</span>
+</code></pre><p><strong>3. Trừu Tượng Giao Diện Người Dùng (<code>src/main.cpp</code>):</strong></p>
+<pre data-role="codeBlock" data-info="cpp" class="language-cpp cpp"><code><span class="token comment">// Người dùng thấy các tùy chọn menu đơn giản:</span>
+<span class="token keyword keyword-void">void</span> <span class="token function">displayMenu</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    std<span class="token double-colon punctuation">::</span>cout <span class="token operator">&lt;&lt;</span> <span class="token string">"1. Thêm động vật mới"</span> <span class="token operator">&lt;&lt;</span> std<span class="token double-colon punctuation">::</span>endl<span class="token punctuation">;</span>        <span class="token comment">// ← Lựa chọn đơn giản</span>
+    std<span class="token double-colon punctuation">::</span>cout <span class="token operator">&lt;&lt;</span> <span class="token string">"2. Hiển thị tất cả động vật"</span> <span class="token operator">&lt;&lt;</span> std<span class="token double-colon punctuation">::</span>endl<span class="token punctuation">;</span>
+    std<span class="token double-colon punctuation">::</span>cout <span class="token operator">&lt;&lt;</span> <span class="token string">"3. Tìm kiếm động vật"</span> <span class="token operator">&lt;&lt;</span> std<span class="token double-colon punctuation">::</span>endl<span class="token punctuation">;</span>
+    <span class="token comment">// ...</span>
+<span class="token punctuation">}</span>
+
+<span class="token comment">// Đằng sau hậu trường: các thao tác phức tạp</span>
+<span class="token keyword keyword-switch">switch</span> <span class="token punctuation">(</span>choice<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    <span class="token keyword keyword-case">case</span> <span class="token number">1</span><span class="token operator">:</span> 
+        <span class="token function">addAnimalMenu</span><span class="token punctuation">(</span>zoo<span class="token punctuation">)</span><span class="token punctuation">;</span>          <span class="token comment">// ← Ẩn việc tạo đối tượng phức tạp</span>
+        <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+    <span class="token keyword keyword-case">case</span> <span class="token number">3</span><span class="token operator">:</span>
+        <span class="token function">searchMenu</span><span class="token punctuation">(</span>zoo<span class="token punctuation">)</span><span class="token punctuation">;</span>            <span class="token comment">// ← Ẩn thuật toán tìm kiếm phức tạp</span>
+        <span class="token keyword keyword-break">break</span><span class="token punctuation">;</span>
+<span class="token punctuation">}</span>
+</code></pre><hr>
+<h2 id="-cách-các-khái-niệm-oop-hoạt-động-cùng-nhau">🔍 <strong>Cách Các Khái Niệm OOP Hoạt Động Cùng Nhau</strong> </h2>
+<h3 id="ví-dụ-thêm-và-tương-tác-với-động-vật">Ví dụ: Thêm và Tương Tác với Động Vật </h3>
+<pre data-role="codeBlock" data-info="cpp" class="language-cpp cpp"><code><span class="token comment">// 1. TRỪU TƯỢNG: Giao diện đơn giản để tạo động vật</span>
+zoo<span class="token punctuation">.</span><span class="token function">addAnimal</span><span class="token punctuation">(</span>std<span class="token double-colon punctuation">::</span><span class="token generic-function"><span class="token function">make_unique</span><span class="token generic class-name"><span class="token operator">&lt;</span>Dog<span class="token operator">&gt;</span></span></span><span class="token punctuation">(</span><span class="token string">"Buddy"</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token string">"Golden Retriever"</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+zoo<span class="token punctuation">.</span><span class="token function">addAnimal</span><span class="token punctuation">(</span>std<span class="token double-colon punctuation">::</span><span class="token generic-function"><span class="token function">make_unique</span><span class="token generic class-name"><span class="token operator">&lt;</span>Cat<span class="token operator">&gt;</span></span></span><span class="token punctuation">(</span><span class="token string">"Whiskers"</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+zoo<span class="token punctuation">.</span><span class="token function">addAnimal</span><span class="token punctuation">(</span>std<span class="token double-colon punctuation">::</span><span class="token generic-function"><span class="token function">make_unique</span><span class="token generic class-name"><span class="token operator">&lt;</span>Lion<span class="token operator">&gt;</span></span></span><span class="token punctuation">(</span><span class="token string">"Simba"</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">,</span> <span class="token boolean">true</span><span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+<span class="token comment">// 2. ĐÓNG GÓI: Dữ liệu được lưu trữ an toàn bên trong đối tượng</span>
+<span class="token comment">// Không thể truy cập trực tiếp animal.name, phải sử dụng phương thức</span>
+
+<span class="token comment">// 3. KẾ THỪA: Tất cả động vật chia sẻ thuộc tính chung</span>
+<span class="token comment">// Mỗi động vật có name, age, type, species từ lớp cơ sở Animal</span>
+
+<span class="token comment">// 4. ĐA HÌNH: Cùng lời gọi phương thức, hành vi khác nhau</span>
+zoo<span class="token punctuation">.</span><span class="token function">displayAnimalSounds</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token comment">// Kết quả:</span>
+<span class="token comment">// Buddy says: Woof! Woof!     ← Phiên bản makeSound() của Dog</span>
+<span class="token comment">// Whiskers says: Meow! Meow!  ← Phiên bản makeSound() của Cat</span>
+<span class="token comment">// Simba says: ROAR! ROAR!     ← Phiên bản makeSound() của Lion</span>
+</code></pre><hr>
+<h2 id="-bảng-tóm-tắt">📋 <strong>Bảng Tóm Tắt</strong> </h2>
+<table>
+<thead>
+<tr>
+<th>Khái Niệm OOP</th>
+<th>Mục Đích</th>
+<th>Vị Trí Tìm Thấy</th>
+<th>Lợi Ích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kế Thừa</strong></td>
+<td>Tái sử dụng code, quan hệ "IS-A"</td>
+<td><code>Dog : public Animal</code></td>
+<td>Tránh trùng lặp code, thiết lập quan hệ</td>
+</tr>
+<tr>
+<td><strong>Đa Hình</strong></td>
+<td>Cùng giao diện, hành vi khác nhau</td>
+<td>Hàm ảo, <code>animal-&gt;makeSound()</code></td>
+<td>Code linh hoạt, lựa chọn hành vi runtime</td>
+</tr>
+<tr>
+<td><strong>Đóng Gói</strong></td>
+<td>Bảo vệ dữ liệu, truy cập có kiểm soát</td>
+<td>Thành viên <code>private:</code>, phương thức getter/setter</td>
+<td>An toàn dữ liệu, sửa đổi có kiểm soát</td>
+</tr>
+<tr>
+<td><strong>Trừu Tượng</strong></td>
+<td>Ẩn độ phức tạp, chỉ hiện tính năng cần thiết</td>
+<td>Hàm ảo thuần túy, giao diện đơn giản</td>
+<td>Dễ sử dụng, code dễ bảo trì</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="-dành-cho-người-mới-bắt-đầu-điểm-quan-trọng">🚀 <strong>Dành Cho Người Mới Bắt Đầu: Điểm Quan Trọng</strong> </h2>
+<ol>
+<li><strong>Kế Thừa</strong> cho phép bạn tạo lớp mới dựa trên lớp có sẵn (Dog kế thừa từ Animal)</li>
+<li><strong>Đa Hình</strong> cho phép cùng một lời gọi hàm thực hiện những việc khác nhau (tất cả động vật đều kêu khác nhau)</li>
+<li><strong>Đóng Gói</strong> bảo vệ dữ liệu của bạn và cung cấp quyền truy cập có kiểm soát (biến private, phương thức public)</li>
+<li><strong>Trừu Tượng</strong> ẩn các chi tiết phức tạp và chỉ hiển thị những gì cần thiết (menu đơn giản ẩn các thao tác phức tạp)</li>
+</ol>
+<p><strong>Ví dụ thực tế:</strong> Hãy nghĩ về một chiếc ô tô 🚗</p>
+<ul>
+<li><strong>Kế Thừa</strong>: Xe thể thao kế thừa từ Ô tô (có bánh xe, động cơ, v.v.)</li>
+<li><strong>Đa Hình</strong>: Tất cả xe đều có thể "khởi động()" nhưng động cơ điện vs xăng khởi động khác nhau</li>
+<li><strong>Đóng Gói</strong>: Bên trong động cơ được ẩn, bạn dùng vô lăng/bàn đạp để điều khiển</li>
+<li><strong>Trừu Tượng</strong>: Bạn không cần biết động cơ hoạt động như thế nào để lái xe</li>
+</ul>
+<p>Hệ thống Quản lý Sở thú này chứng minh tất cả những khái niệm này hoạt động cùng nhau để tạo ra phần mềm dễ bảo trì, mở rộng và dễ sử dụng!</p>
+
+      </div>
+      <div class="md-sidebar-toc">
+<div class="md-toc">
+<details style="padding:0;;padding-left:0px;" open="">
+        <summary class="md-toc-link-wrapper">
+          <a href="#giải-thích-thiết-kế-oop---hệ-thống-quản-lý-sở-thú" class="md-toc-link"><p>Giải Thích Thiết Kế OOP - Hệ Thống Quản Lý Sở Thú</p>
+</a>
+          </summary>
+        <div>
+          <details style="padding:0;;padding-left:24px;" open="">
+        <summary class="md-toc-link-wrapper">
+          <a href="#️-thiết-kế-hệ-thống-cấp-cao" class="md-toc-link"><p>🏗️ Thiết Kế Hệ Thống Cấp Cao</p>
+</a>
+          </summary>
+        <div>
+          <div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#tổng-quan-phân-cấp-lớp" class="md-toc-link">
+            <p>Tổng Quan Phân Cấp Lớp</p>
+
+          </a></div><details style="padding:0;;padding-left:24px;" open="">
+        <summary class="md-toc-link-wrapper">
+          <a href="#sơ-đồ-lớp-chi-tiết" class="md-toc-link"><p>Sơ Đồ Lớp Chi Tiết</p>
+</a>
+          </summary>
+        <div>
+          <div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#-animal-lớp-cơ-sở-trừu-tượng" class="md-toc-link">
+            <p>📋 Animal (Lớp Cơ Sở Trừu Tượng)</p>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#-lớp-dog-kế-thừa-từ-animal" class="md-toc-link">
+            <p>🐕 Lớp Dog (Kế Thừa từ Animal)</p>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#-lớp-cat-kế-thừa-từ-animal" class="md-toc-link">
+            <p>🐱 Lớp Cat (Kế Thừa từ Animal)</p>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#-lớp-lion-kế-thừa-từ-animal" class="md-toc-link">
+            <p>🦁 Lớp Lion (Kế Thừa từ Animal)</p>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#-lớp-bird-kế-thừa-từ-animal" class="md-toc-link">
+            <p>🐦 Lớp Bird (Kế Thừa từ Animal)</p>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#️-lớp-quản-lý-zoo" class="md-toc-link">
+            <p>🏛️ Lớp Quản Lý Zoo</p>
+
+          </a></div>
+        </div>
+      </details>
+    <div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#sơ-đồ-kiến-trúc-hệ-thống" class="md-toc-link">
+            <p>Sơ Đồ Kiến Trúc Hệ Thống</p>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#sơ-đồ-luồng-dữ-liệu" class="md-toc-link">
+            <p>Sơ Đồ Luồng Dữ Liệu</p>
+
+          </a></div>
+        </div>
+      </details>
+    <details style="padding:0;;padding-left:24px;" open="">
+        <summary class="md-toc-link-wrapper">
+          <a href="#1--kế-thừa-inheritance---quan-hệ-is-a" class="md-toc-link"><ol>
+<li>🧬 <strong>KẾ THỪA (INHERITANCE)</strong> - Quan Hệ "IS-A"</li>
+</ol>
+</a>
+          </summary>
+        <div>
+          <div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#vị-trí-trong-code-của-chúng-ta" class="md-toc-link">
+            <p>Vị trí trong code của chúng ta:</p>
+
+          </a></div>
+        </div>
+      </details>
+    <details style="padding:0;;padding-left:24px;" open="">
+        <summary class="md-toc-link-wrapper">
+          <a href="#2--đa-hình-polymorphism---nhiều-hình-thái" class="md-toc-link"><ol start="2">
+<li>🎭 <strong>ĐA HÌNH (POLYMORPHISM)</strong> - "Nhiều Hình Thái"</li>
+</ol>
+</a>
+          </summary>
+        <div>
+          <div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#vị-trí-trong-code-của-chúng-ta-1" class="md-toc-link">
+            <p>Vị trí trong code của chúng ta:</p>
+
+          </a></div>
+        </div>
+      </details>
+    <details style="padding:0;;padding-left:24px;" open="">
+        <summary class="md-toc-link-wrapper">
+          <a href="#3--đóng-gói-encapsulation---ẩn-dữ-liệu" class="md-toc-link"><ol start="3">
+<li>📦 <strong>ĐÓNG GÓI (ENCAPSULATION)</strong> - "Ẩn Dữ Liệu"</li>
+</ol>
+</a>
+          </summary>
+        <div>
+          <div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#vị-trí-trong-code-của-chúng-ta-2" class="md-toc-link">
+            <p>Vị trí trong code của chúng ta:</p>
+
+          </a></div>
+        </div>
+      </details>
+    <details style="padding:0;;padding-left:24px;" open="">
+        <summary class="md-toc-link-wrapper">
+          <a href="#4--trừu-tượng-hoá-abstraction---ẩn-độ-phức-tạp" class="md-toc-link"><ol start="4">
+<li>🎨 <strong>TRỪU TƯỢNG HOÁ (ABSTRACTION)</strong> - "Ẩn Độ Phức Tạp"</li>
+</ol>
+</a>
+          </summary>
+        <div>
+          <div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#vị-trí-trong-code-của-chúng-ta-3" class="md-toc-link">
+            <p>Vị trí trong code của chúng ta:</p>
+
+          </a></div>
+        </div>
+      </details>
+    <details style="padding:0;;padding-left:24px;" open="">
+        <summary class="md-toc-link-wrapper">
+          <a href="#-cách-các-khái-niệm-oop-hoạt-động-cùng-nhau" class="md-toc-link"><p>🔍 <strong>Cách Các Khái Niệm OOP Hoạt Động Cùng Nhau</strong></p>
+</a>
+          </summary>
+        <div>
+          <div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#ví-dụ-thêm-và-tương-tác-với-động-vật" class="md-toc-link">
+            <p>Ví dụ: Thêm và Tương Tác với Động Vật</p>
+
+          </a></div>
+        </div>
+      </details>
+    <div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#-bảng-tóm-tắt" class="md-toc-link">
+            <p>📋 <strong>Bảng Tóm Tắt</strong></p>
+
+          </a></div><div class="md-toc-link-wrapper" style="padding:0;;display:list-item;list-style:square;margin-left:42px">
+          <a href="#-dành-cho-người-mới-bắt-đầu-điểm-quan-trọng" class="md-toc-link">
+            <p>🚀 <strong>Dành Cho Người Mới Bắt Đầu: Điểm Quan Trọng</strong></p>
+
+          </a></div>
+        </div>
+      </details>
+    
+</div>
+</div>
+      <a id="sidebar-toc-btn">≡</a>
+    
+    
+    
+    
+    
+    
+<script>
+
+var sidebarTOCBtn = document.getElementById('sidebar-toc-btn')
+sidebarTOCBtn.addEventListener('click', function(event) {
+  event.stopPropagation()
+  if (document.body.hasAttribute('html-show-sidebar-toc')) {
+    document.body.removeAttribute('html-show-sidebar-toc')
+  } else {
+    document.body.setAttribute('html-show-sidebar-toc', true)
+  }
+})
+</script>
+      
+  
+    </body></html>
